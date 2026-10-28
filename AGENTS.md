@@ -31,7 +31,7 @@ git: { merge: agent, push: free, main-direct: process-only }
 - `ast_search` — ast-grep wrapper with hashlined output
 - `bash` — Pi's own output, ANSI codes stripped, plus anti-pattern hints
 
-The extension is loaded via an absolute path entry in `~/.pi/agent/settings.json`'s `extensions` array (pointing at this workspace's `index.ts`). A running pi keeps the code it loaded: a new, resumed or forked session reuses it, so local edits take effect only after `/reload` or a restart. Hashline warns at such a session start when its files changed on disk after pi loaded them.
+The checkout is installed as a pi package (the workspace path in `~/.pi/agent/settings.json`'s `packages`), and pi loads `package.json`'s `pi.extensions` entry: the bundled **`dist/index.js`**, not `index.ts`. `dist/` is gitignored and is not rebuilt by commits, merges, or rebases: **run `npm run build` after every source change**, then restart the session or `/reload`. Without it pi keeps running the previous build. Check with `grep` on `dist/index.js` that the change is in. A running pi keeps the code it loaded: a new, resumed or forked session reuses it. Hashline warns at such a session start when its files changed on disk after pi loaded them.
 
 ## Version Control
 
