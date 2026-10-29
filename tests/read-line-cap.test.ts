@@ -118,7 +118,8 @@ describe("read — charLimit without charOffset caps each line of the range", ()
 
   it("stays inside the 50 KB output budget", async () => {
     const path = fixture(Array.from({ length: 20 }, (_, i) => String(i % 10).repeat(10_000)));
-    const result = await callRead({ path, charLimit: 10_000 });
+    // An explicit limit keeps this a byte-truncated read instead of a map-first one.
+    const result = await callRead({ path, limit: 20, charLimit: 10_000 });
     const text = textOf(result);
     expect(text).toContain("[Output truncated: showing");
     expect(result.details.ptcValue.truncation).not.toBeNull();

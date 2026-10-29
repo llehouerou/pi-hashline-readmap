@@ -92,7 +92,7 @@ read({ path: "tests/fixtures/small.ts", symbol: "createDemoDirectory", map: true
 read({ path: "tests/fixtures/small.ts", symbol: "createDemoDirectory", limit: 2, bundle: "local", map: true })
 ```
 
-A symbol can combine with `limit`, `map: true`, and `bundle: "local"`. An `offset` beside `symbol` is ignored with a `params-adjusted` notice, and bundle without `symbol` is invalid. Truncated full-file reads append a map when available. Dedicated mapper/runtime details are in [configuration and dependencies](docs/configuration.md).
+A symbol can combine with `limit`, `map: true`, and `bundle: "local"`. An `offset` beside `symbol` is ignored with a `params-adjusted` notice, and bundle without `symbol` is invalid. A large unranged read returns its first window plus its map. Dedicated mapper/runtime details are in [configuration and dependencies](docs/configuration.md).
 
 Minified or generated files can contain very long lines that `read` clips at 500 characters. Raise the cap across a range with `charLimit` alone, or window one line with `charOffset`; the anchor stays the full line's, so `edit` still works:
 
