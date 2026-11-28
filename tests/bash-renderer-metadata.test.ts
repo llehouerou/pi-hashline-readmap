@@ -39,7 +39,7 @@ describe("bash renderer provider-visible metadata", () => {
 
     expect(captured.tool).toBe(tool);
     expect(tool.description).toBe(EXPECTED_BASH_DESCRIPTION);
-    expect(tool.promptSnippet).toBe("Bash for tests/builds/git/pkg/external CLIs and listing files. Don't use cat/head/tail, grep/rg, sed/awk/perl/python rewrites, or > heredocs/tee for repo files; use read/grep/edit/write.");
+    expect(tool.promptSnippet).toBe("Bash for tests/builds/git/pkg/external CLIs and listing files. Don't use cat/head/tail, grep/rg, sed/awk/perl/python rewrites, or > heredocs/tee for repo files; use read/grep/edit/write. A scripted append at a file's end (a dated entry, even one placed before a closing last line) is fine; edits inside a file go through edit with fresh anchors.");
     expect(tool.promptGuidelines).toEqual([
       "Use bash for tests, builds, git, package managers, external CLIs, and listing files.",
       "Do not use bash cat/head/tail/grep/rg/sed/awk for repo files.",
