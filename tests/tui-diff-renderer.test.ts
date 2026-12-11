@@ -12,13 +12,17 @@ import { vi } from "vitest";
 import { initTheme, keyHint } from "@earendil-works/pi-coding-agent";
 
 vi.unmock("@earendil-works/pi-coding-agent");
-initTheme("dark", false);
-// The initialized Theme instance behind pi's `theme` proxy, as pi passes it to tool renderers.
-const hostTheme = (globalThis as any)[Symbol.for("@earendil-works/pi-coding-agent:theme")];
 const hostEntry = import.meta.resolve("@earendil-works/pi-coding-agent");
 const hostTui = await import(pathToFileURL(
   createRequire(hostEntry).resolve("@earendil-works/pi-tui")
 ).href);
+// Pin truecolor so the theme does not follow the terminal running the tests (CI has no COLORTERM);
+// the 256-color palette has its own test below.
+hostTui.setCapabilityOverrides({ trueColor: true });
+hostTui.resetCapabilitiesCache();
+initTheme("dark", false);
+// The initialized Theme instance behind pi's `theme` proxy, as pi passes it to tool renderers.
+const hostTheme = (globalThis as any)[Symbol.for("@earendil-works/pi-coding-agent:theme")];
 const { KeybindingsManager: HostKeybindingsManager } = await import(
   new URL("./core/keybindings.js", hostEntry).href
 );
